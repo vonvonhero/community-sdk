@@ -224,6 +224,17 @@ void EInkDisplay::requestResync(uint8_t settlePasses) {
   _x3ForcedConditionPassesNext = _x3Mode ? settlePasses : 0;
 }
 
+void EInkDisplay::trustX3RedRamForFastRefresh() {
+  if (!_x3Mode) {
+    return;
+  }
+
+  _x3RedRamSynced = true;
+  _x3InitialFullSyncsRemaining = 0;
+  _x3ForceFullSyncNext = false;
+  _x3ForcedConditionPassesNext = 0;
+}
+
 EInkDisplay::EInkDisplay(int8_t sclk, int8_t mosi, int8_t cs, int8_t dc, int8_t rst, int8_t busy)
     : _sclk(sclk),
       _mosi(mosi),
